@@ -1,0 +1,516 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{006359}
+\definecolor{navy}{HTML}{162D48}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Induced matchings at and near a quarter},pdfauthor={Independent research project (AI-generated draft)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}EXTREMAL GRAPH THEORY}
+\fancyhead[R]{\sffamily\small\color{navy}Induced matchings\quad /\quad 12 December 2026}
+\fancyfoot[L]{\sffamily\small\color{navy}AI-generated draft\quad /\quad v0.1\quad /\quad Independent review requested}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcounter{sectionbookmark}
+\newcommand{\sect}[1]{\par\stepcounter{sectionbookmark}\phantomsection\pdfbookmark[1]{#1}{sec.\arabic{sectionbookmark}}\par\vspace{3pt}{\Large\bfseries\sffamily\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\page}[1]{\newpage\sect{#1}}
+\newcommand{\step}[1]{\par\textbf{\color{sea}#1}\enspace}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\qedend}{\hfill$\square$}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\pa}{\pi_-}
+\newcommand{\pb}{\pi_+}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\hypersetup{pdfsubject={CC0 1.0 Universal - https://creativecommons.org/publicdomain/zero/1.0/},pdfkeywords={induced matchings, CC0-1.0}}
+\begin{document}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{navy}Induced matchings at and near a quarter\par}
+{\large\sffamily\color{sea}A sharp bound, the equality cases and an interpolation\par}
+\vspace{6pt}
+An induced matching is a set of disjoint edges whose endpoints span exactly those edges in the graph. All graphs here are finite, simple and undirected, with $n\ge1$ vertices. A partition into $t$ induced matchings is equivalently an edge colouring with $t$ colours whose colour classes are induced matchings.
+
+\step{Theorem 1.} Suppose an $n$-vertex graph has its edges partitioned into $t\ge1$ induced matchings, with at least $nt/4$ edges in total. Then
+\[
+                   \boxed{\quad t\le 2\log_2 n+2.\quad}
+\]
+Thus the average matching size suffices. There is no regularity assumption.
+
+\step{Theorem 2.} Equality occurs precisely for odd integers $D\ge3$, with $t=2D$ and $n=2^{D-1}$. Up to relabelling, the vertices are the even binary words of length $D$. Two words are adjacent if they agree in exactly one position. Their edge colour is the agreeing position and its common bit. Each colour class has $n/4$ edges.
+
+\step{Context.} For equal matching sizes $n/4$, Fox, Huang and Sudakov [1, Theorem 1.3] proved $t\le(6+o(1))\log_2 n$. They obtained $2\log_2 n+2$ in the regular case and proposed this bound for general graphs in their concluding remarks. Their Corollary 3.2 already gives equality examples for every even power of two. We give the bound under an average condition and prove uniqueness of the coloured examples. For an earlier use of entropy in a different range see [3]. 
+
+\step{Beyond the sharp bound.} The second question of [1, Section 5] concerns the transition between their cube and Kneser examples. Theorem 3 constructs a family for every leading constant strictly between one and two, while Theorem 4 proves the obstruction at two. Theorem 5 treats ordered induced matchings, in which previously exposed edges can be ignored.
+
+\step{Status and verification.} This research draft is intended for independent review. The finite part of the sharp bound in Section 5 uses an exact rational certificate. The construction, limiting estimates and ordered bound are independent of that computation.
+
+\step{Research and review.} ChatGPT 6.3 Astra carried out the research and wrote the manuscript. Claude Opus 5.5 reviewed earlier work on this paper. The human coordinator organised the project and requested checks. The mathematics awaits independent specialist review. This independent project makes no claim of endorsement by OpenAI.
+\page{Further results and proof guide}
+Let $r=m/t$ be the average matching size, where $m$ is the number of edges. When the sizes are equal the graph is called an $(r,t)$-Ruzsa--Szemer\'edi graph. Write $h_2$ for binary entropy in bits. Other entropy calculations use natural logarithms unless specified.
+
+\step{Theorem 3.}
+Fix $1\le c<2$. Let $0<\theta\le 1/2$ solve $1+h_2(\theta)=2/c$, where $h_2$ denotes binary entropy in bits. For every integer sequence $t=c\log_2 n+O(1)$ and all sufficiently large $n$, there are examples with equal matching sizes
+\[
+       \boxed{\quad r=\frac n4+
+       \left(\frac{\theta}{2c}+o(1)\right)\frac{n}{\log_2 n}.\quad}
+\]
+In particular one may take $t=\lfloor c\log_2 n\rfloor$. If $c=p/q$ is rational, orders $n=2^{q\ell}$ for integer $\ell$ give exact equality $t=c\log_2 n$.
+
+\step{Theorem 4.}
+At $t\sim 2\log_2 n$ the positive part of $r-n/4$ is $o(n/\log n)$. This holds even for unequal sizes. In the other direction, for each fixed $0<A<\pi^2/24$,
+\[
+ r\ge \frac n4\left(1-\frac{A}{\ln n}\right)
+ \quad\Longrightarrow\quad t=O_A(\ln n).
+\]
+Both conclusions follow from a single asymptotic bound in Section 12.
+
+\step{Theorem 5.}
+Let the edges be partitioned into $t$ matchings of size $n/4$. If each matching is induced in the union of itself and the later matchings, then $t\le 4\log_2 n+2$.
+
+\step{Proof guide.} The proof in Sections 1--5 reveals a random list of colours at an endpoint of a random edge. A selector bit gives an entropy identity with two nonnegative error terms. We keep track of the stopping rule when degrees vary. Sections 6--7 classify equality. Section 8 gives a finite surplus bound.
+
+Sections 9--10 give the construction via pairs of colours. Sections 11--13 prove the limiting converse using a variable selector probability. Section 14 proves the ordered result by tracking how classes of vertices split. Section 15 records the gap between the bounds.
+\page{1. A random list of colours}
+Put $D=t/2$, allowing half-integers. At a vertex $v$ let $C_v$ be its incident colours. For every edge $uv$,
+\[
+ C_u\cap C_v=\{\text{colour of }uv\},\qquad \deg u+\deg v\le t+1.
+\]
+Indeed any other common colour would have two edges joined by $uv$. Draw a uniform oriented edge $(U,V)$ and put
+\[
+  g=\deg U,\quad h=\deg V,\quad d=t-h,\quad \delta=d-g\ge -1,\qquad
+  Q=\frac{(g-D)^2}{g}+\frac{(h-D)^2}{h}.
+\]
+The law of $(g,h)$ is symmetric. Writing $m$ for the number of edges, we have $\E(1/g)\le n/(2m)\le1/D$, since each nonisolated vertex contributes $1/(2m)$ to the expectation. Expansion gives
+\[
+ \E(\delta+Q)=2D^2\E(1/g)-2D\le0.                         \tag{1}
+\]
+Write $\pa=\Prb(\delta=-1)$ and $\pb=\E\max(\delta,0)$. In particular $\pa-\pb\ge\E Q$.
+
+\step{Experiment.} Equivalently draw $U$ in proportion to degree and uniformly order all its neighbours $Y_1,\ldots,Y_g$. Use $V=Y_g$. Let $X_i$ be the colour of $UY_i$. Reveal the list
+\[
+                         W=(X_1,\ldots,X_{g-1})
+\]
+padded by a null marker to length $t$. For step $i$ write $L_i=\{g>i\}$, $p_i=\Prb(L_i)$ and $X_{<i}=(X_1,\ldots,X_{i-1})$ on $L_i$. Ignore steps of probability zero. Use natural logarithms for entropy. By the chain rule,
+\[
+ I(V;W)=\sum_i I(V;\ind_{L_i}\mid W_{<i})
+ +\sum_{i:p_i>0} p_i I(V;X_i\mid X_{<i},L_i).                    \tag{2}
+\]
+Here conditioning on $L_i$ means the event occurred. To obtain (2), split the next padded entry into its marker status and, on survival, its colour. The marker itself has nonnegative conditional mutual information. On survival all earlier entries were actual colours.
+
+For each step the joint laws of $(V,X_{<i})$ and $(Y_i,X_{<i})$ coincide conditional on $L_i$, by exchanging positions $i$ and $g$ at fixed $U$. The colour $X_i$ belongs to $C_{Y_i}$ and is absent from $C_V$. Both facts will be needed.
+\page{2. The entropy identity}
+Fix $i$ and condition on $L_i$ throughout this calculation. Write $P=X_{<i}$, $X=X_i$, $Y=Y_i$. Let $m_i(v)$ count neighbours of $v$ with degree greater than $i$.
+
+\step{An exact identity.}
+In this conditional law mix $V$ and $Y$ by an independent fair bit to form $Z$. Put $a=H(P,X\mid V)$. Then
+\[
+\begin{aligned}
+ 2I(V;X\mid P)
+ &=2\ln2+\E\ln\frac{m_i(V)(g-1)_{i-1}}{(d)_i}\\
+ &\quad+2I(X;Z\mid P)+\big[\E\ln(d)_i-a\big].
+\end{aligned}
+\]
+Both corrections in the second line are nonnegative. In particular the bracket bounds a conditional entropy by the logarithm of a support size, averaged over $V$. Here $(d)_i=d(d-1)\cdots(d-i+1)$, with $(d)_0=1$.
+
+\step{Proof.}
+Exchange positions $i$ and $g$ at fixed $U$ to get $(P,Y)\overset{d}= (P,V)$. This makes the bit independent of $(P,Z)$. Membership of $X$ at $Z$ recovers the bit, since the colours at the two ends of an edge intersect only in its own colour. Consequently
+\[
+ 2H(X\mid P,Z)=2\ln2+H(X\mid P,Y)+H(X\mid P,V).
+\]
+Moreover $H(X\mid P,Y)-H(X\mid P,V)=H(P,X\mid Y)-a$. The oriented edge $(U,Y)$ is uniform among those with eligible tails, so
+\[
+ H(P,X\mid Y)=\E\ln m_i(V)+\E\ln(g-1)_{i-1}.
+\]
+Indeed $(X,Y)$ determines $U$, leaving a uniform ordered sample of earlier colours. Substitution proves the identity.\qedend
+
+\step{Summation.}
+In particular $a\le\E\ln(d)_i$ since the $i$ revealed colours are distinct and absent from $V$. In (2) discard the marker terms, multiply the conditional bounds by $p_i$ and sum. Using $I(V;W)\le\ln n$ and reverting to the unconditional expectation gives
+\[
+ 2\ln n\ge 2\E(g-1)\ln 2+
+ \E\sum_{i=1}^{g-1}\ln\frac{m_i(V)(g-1)_{i-1}}{(d)_i}.       \tag{3}
+\]
+All factors inside logs on a surviving step are positive.
+
+\step{Stopping cost.} Given $V=v$, write $p_i(v)=m_i(v)/\deg v$ for the probability of $L_i$. Define $f(p)=-p\ln p$, with $f(0)=0$. In (3) replacing $m_i(V)$ by $h$ therefore requires subtracting
+\[
+                         T=\E\sum_{i=1}^{t} f(p_i(V)).
+\]
+\page{3. Reduction to endpoint degrees}
+Define
+\[
+ A(g,h)=(g-1)\ln(h/d),\qquad
+ B(g,\delta)=\sum_{r=2}^{g-1}(r-1)\ln(1+\delta/r).
+\]
+Set $A=0$ for $g=1$, even if $d=0$. An empty sum is zero. In the ratio in (3) after replacement, the factor $h/d$ occurs $g-1$ times. For $1\le j\le g-2$, $(g-j)/(d-j)$ occurs $g-1-j$ times. Taking $r=g-j$ gives $A-B$. A bar denotes the mean over the two orientations of one edge, so $\av B=(B(g,\delta)+B(h,\delta))/2$. By symmetry,
+\[
+  2(\ln n-(D-1)\ln2)\ \ge\
+   \E[\av A-\av B-\delta\ln 2]-T.                            \tag{4}
+\]
+
+\step{Cost of stopping early.} Given $V$, no step beyond $d$ survives. For $1\le i<d$ use $f(p)\le1-p$. Their summed cost is at most the conditional expectation of $(d-g)_+$, since exactly that many indices in this range have $i\ge g$. At $i=d>0$ survival means exactly $\delta=-1$. Thus, with $p(v)=\Prb(\delta=-1\mid V=v)$,
+\[
+                         T\le \pb+\E f(p(V)).                 \tag{5}
+\]
+If $d=0$ there is no final step to count and the added term is zero, since then $p=1$.
+
+\step{For $D\ge16$.} We claim
+\[
+              T\le\pb+\tfrac12\pa\ln D+\tfrac{D+1}{4}\E Q.    \tag{6}
+\]
+For integer $D$, at vertices with $h=D$ a nonzero $p$ is at least $1/D$. Those vertices account for at most $\pa/2$ of the oriented mass with $\delta=-1$ since then the degrees sum to $2D+1$. Elsewhere $f\le1/e$ and $\Prb(h\ne D)\le (D+1)\E Q/2$, since $(h-D)^2/h\ge1/(D+1)$ for integer $h\ne D$.
+
+For nonintegral $D$, the nearest degrees are a half-unit away. The minimum of $(h-D)^2/h$ over positive integers occurs at $D+1/2$. Hence $1\le2(D+1/2)\E Q$. Use $f(p)\le \tfrac12 p\ln D+1/(e\sqrt D)$, by maximising the difference. Since $2/(e\sqrt D)\le1/4$, this proves (6) in both cases.
+\page{4. The analytic estimate}
+Assume $D\ge16$. First $\ln(h/d)\ge 1-d/h$ whenever $d>0$. Averaging the resulting linear bounds, valid also at $g=1$, gives
+\[
+ \av A\ge-\delta-\frac{D(g-h)^2}{gh}+\frac{\delta+Q}{D}
+          \ge -(1-1/D)\delta-2Q.                             \tag{7}
+\]
+Indeed $D(g-h)^2/(gh)=((g+h)Q-\delta^2)/D$ and $g+h\le2D+1$.
+
+For integers $x\ge1$ we use
+\[
+ B(x,1)\le x-\tfrac32\ln x-\tfrac45,\qquad
+ B(x,-1)\le -x+\tfrac12\ln x+2.
+\]
+For the first, telescope to $(x-2)\ln x-\ln((x-1)!)$. By concavity, the log factorial is at least $\int_{1/2}^{x-1/2}\ln u\,du\ge (x-1/2)\ln x-x+(1+\ln2)/2$. For the second, when $x\ge2$ telescope to $\ln((x-1)!)-(x-1)\ln(x-1)$. The trapezoidal sum on $[1,x-1]$ underestimates the integral of $\ln u$. At $x=1$ check directly.
+
+If $\delta\ge1$, then $B(x,\delta)\le\delta B(x,1)$ by Bernoulli's inequality. Using $\ln(D^2/(gh))\le(\delta+Q)/D$ yields
+\[
+ \av B\le\delta(D-\delta/2-\tfrac32\ln D-\tfrac45)
+       +\tfrac{3\delta}{4D}(\delta+Q)
+ \le \delta(D-\tfrac32\ln D-\tfrac{13}{10})+3Q .
+\]
+Here $\delta^2\le(g+h)Q\le2DQ$ by Cauchy--Schwarz. If $\delta=-1$, concavity gives $\av B\le-D+\tfrac12\ln D+3/2+1/(4D)$. At zero, $B=0$.
+
+Insert these estimates and (6)--(7) into (4). The right side is at least
+\[
+  L\pa-M\pb-\big(5+(D+1)/4\big)\E Q,
+\quad\begin{aligned}
+ L&=D-\ln D+\ln2-\tfrac12-\tfrac{5}{4D},\\
+ M&=D-\tfrac32\ln D+\ln2+\tfrac7{10}-\tfrac1D.
+ \end{aligned}
+\]
+In this expression the $5$ accounts for $2Q$ from (7) and at most $3Q$ from $\av B$. We have $L-M=\tfrac12\ln D-6/5-1/(4D)>0$ and $L>5+(D+1)/4$ at 16 and thereafter by differentiation. In fact the displayed lower bound equals
+\[
+ L(\pa-\pb-\E Q)+(L-M)\pb+\big(L-5-(D+1)/4\big)\E Q.
+\]
+Each term is nonnegative by (1). Equality requires $\pb=\E Q=0$, so all nonisolated vertices have degree $D$. The average degree excludes isolates.
+\page{5. A finite certificate for the smaller cases}
+For $8\le t\le31$ we prove (4) has nonnegative right side directly. This step tests only integers $1\le h\le g\le t$ with $g+h\le t+1$, irrespective of $n$. In the following definitions $j$ is an integer. Put
+\[
+ R(h)=\frac{3D(h-D)^2}{5h},\enspace
+ b(h)=\max_{1\le j\le h}\left(\ln(h/j)-\frac{hR(h)}{j}\right),
+\enspace
+ \lambda=\begin{cases}19/6 & t=9,\\
+ D+1-\tfrac32\ln D & t\ne9.
+ \end{cases}
+\]
+Since $p(v)$ is a multiple of $1/h$, $f(p(v))\le R(h)+b(h)p(v)$, also at zero. Define the oriented cost
+\[
+ J(g,h)=A(g,h)-B(g,\delta)-\delta\ln2-\max(\delta,0)
+               -R(h)-\ind_{\delta=-1}b(h).
+\]
+By (5), the right side of (4) is at least $\E\av J$. The finite certificate checks $\lambda>0$ and
+\[
+           \av J+\lambda(\delta+Q)>1/1000
+                  \qquad\text{unless }g=h=D.                  \tag{8}
+\]
+At the excluded pair the expression is exactly zero. Taking expectations and applying (1) proves the desired bound. Equality again requires regularity.
+
+\step{Reproducing (8).} The file \texttt{certificate.py} checks 2,794 noncentral unordered pairs by rational interval arithmetic. To bound $\ln x$ write $x=2^a y$, $1\le y<2$. For $u=y$ and $u=2$, set $z=(u-1)/(u+1)$. Then
+\[
+ 0\le \ln u-2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1}
+       \le\frac{2z^{33}}{33(1-z^2)}
+\]
+by the geometric series. Round the endpoints outwards to multiples of $10^{-14}$. Evaluate maxima with upper endpoints when bounding $b(h)$ from above. Take the lower of both possible endpoint products for the signed $\lambda$ term. All subsequent operations are rational.
+
+\step{Why $t=9$ is separate.} At $g=h=5$ we have $\delta+Q=-9/10$. Replacing $19/6$ by the generic multiplier increases $\lambda$ and makes the left side of (8) negative. The second checker in the supplement bounds logarithms by integrating $1/x$ with midpoint and trapezoid sums and checks this exception as well.
+
+\step{Below eight.} Since $n\ge D+1$, $t\le6$ is immediate, with equality possible only for $t=6,n=4$, giving $K_4$. For $t=7$, $n\ge5$. At $n=5$ at least nine edges are needed. A graph missing at most one edge cannot have an induced pair of disjoint edges, so seven colours cannot suffice. Thus $n\ge6>2^{5/2}$. This completes Theorem 1.
+\page{6. Structure at equality}
+At equality we have a $D$-regular graph with $t=2D$, $n=2^{D-1}$ and $D\ge3$. Write $B_v=[t]\setminus C_v$. For a set of colours $T$ put
+\[
+  F_T=|\{v:T\subseteq B_v\}|,\qquad S_T=|\{v:T\subseteq C_v\}|.
+\]
+For $x\notin T$ abbreviate $T\cup\{x\}$ by $Tx$. The colour-$x$ neighbour takes every vertex counted in $S_{Tx}$ injectively to a vertex missing $T$ but carrying $x$. Hence
+\[
+   S_{Tx}+F_{Tx}\le F_T,\qquad
+   \sum_{x\notin T} S_{Tx}=(D-|T|)S_T,\qquad
+   \sum_{x\notin T} F_{Tx}=(D-|T|)F_T.                      \tag{9}
+\]
+If $S_T>0$ and $|T|<D$, a further incident colour at a witnessing vertex leads to a neighbour missing $T$. Thus $F_T>0$.
+
+\step{Saturation.} Call $Tx$ a child of $T$. At a parent of size $\ell$ abbreviate the counts at $T$ by $S,F$ and at $Tx$ by $S_x,F_x$. For $\ell\le D-1$ the following two bounds hold.
+If $S\ge F>0$ then $F\ge 2^{D-1-\ell}$. If $S>F$ then $F\ge 2^{D-\ell}-1$.
+
+At $\ell=D-1$ both bounds reduce to $F\ge1$. At smaller $\ell$, the sums give a child with $S_x\ge F_x>0$, strictly if $S>F$. In the weak case $F\ge2F_x$. In the strict case $F\ge2F_x+1$. Downward induction proves both bounds.
+
+At the root $S=F=2^{D-1}$. At a parent attaining the weak bound with $S=F$ and $\ell\le D-2$, a strict child would force $F\ge 2^{D-\ell}-1>2^{D-1-\ell}$. Thus no child has $S_x>F_x$. The zero sum of differences forces $S_x=F_x$ for every child. Every positive one then has $F_x=F/2$ by the weak bound and $2F_x\le F$. A zero parent has only zero children. This proves saturation through depth $D-1$.\qedend
+
+\step{Pairing the colours.} Each colour $x$ is missing at $n/2$ vertices. A pair $x,y$ is missing together at either zero or $n/4$ vertices. Summing over $y\ne x$ gives $(D-1)n/2$, so exactly $2D-2$ other colours occur with $x$ in missing sets. The sole remaining colour is its partner. These are disjoint pairs by symmetry. Each missing set takes exactly one colour from every pair, as does each incident set.
+
+\page{7. The extremal graphs}
+Encode missing sets by binary words, choosing a bit for each of the two colours in a pair. Any two columns from different pairs occur together among the missing sets. If $x\in C_v$ and $y\in B_v$ is outside the pair of $x$, then $F_{\{y\}}=n/2$ and $S_{\{x,y\}}=F_{\{x,y\}}=n/4$. The injection in (9) for $T=\{y\}$ is onto the $n/4$ vertices missing $y$ and carrying $x$. It takes the $n/4$ vertices carrying both colours to this set. Since each colour acts as an involution on its endpoints, the $x$-neighbour of $v$ carries $y$.
+
+That neighbour therefore carries $x$ and all the $D-1$ missing colours of $v$ from other pairs. On words the move preserves the bit of the $x$ pair and complements the remaining bits. The moves available from every vertex are precisely the translations by
+\[
+         \mathbf 1+e_i\in\mathbb F_2^D,\qquad 1\le i\le D .
+\]
+Their pairwise sums generate the even subspace. For even $D$ a move has odd weight, so the words present would include all $2^D$ words, impossible. For odd $D$ they include an entire parity class. Since there are only $2^{D-1}$ vertices, each word in that class occurs once. Relabel to make the class even and name each edge colour by its preserved coordinate and the common bit of the missing words. This final step swaps the two colour names within each pair.
+
+\step{Converse.} For odd $D\ge3$ take the even words and all the indicated moves. Each move is a fixed-point-free involution with different moves giving different neighbours. The $2^{D-2}$ words with a fixed bit in a fixed position induce precisely the matching given by the move preserving that position. Thus there are $2D$ induced matchings, each of size $2^{D-3}=n/4$. This proves Theorem 2.\qedend
+
+This recovers [1, Corollary 3.2] in other coordinates. The first $D-1$ moves form a basis of the even subspace and the last is their sum. Indeed, in a relation among the first $D-1$, the last coordinate forces the sum of coefficients to vanish, and the other coordinates then force each coefficient to vanish. In that basis the graph is a cube with antipodal edges.
+
+\page{8. A finite surplus bound}
+\step{Corollary.}
+For $t\ge32$ let $D=t/2$, $r=m/t$ be the mean matching size, and
+\[
+ \sigma=2\log_2 n+2-t,\quad b=t(4r/n-1),\quad
+ L=D-\ln D+\ln2-\tfrac12-\frac{5}{4D}.
+\]
+Then for $r\ge n/4$ one has
+\[
+   \boxed{\quad 0\le r-\frac n4
+       \le\frac{n\,\sigma\ln 2}{4tL}\left(1+\frac1t\right).\quad}
+\]
+Thus if $t$ is within a bounded number of matchings of the sharp maximum, the surplus is $O(n/t^2)$. The estimate here uses Section 4. The asymptotic argument in Sections 11--13 is independent of it.
+
+\step{Proof.}
+For a uniform oriented edge with endpoint degrees $g,h$, let
+\[
+ \delta=t-g-h,\quad Q=(g-D)^2/g+(h-D)^2/h,
+ \quad p_-=\Prb(\delta=-1),\quad p_+=\E\max(\delta,0).
+\]
+By inducedness $\delta\ge-1$. Use the bound obtained in Section 4 before inserting (1). Since its two coefficients $M$ and $5+(D+1)/4$ are less than $L$, we have
+\[
+ \sigma\ln 2\ge Lp_- -Mp_+ -\big(5+(D+1)/4\big)\E Q
+          \ge -L\E(\delta+Q).
+\]
+Keep the mean degree $\mu=2m/n$ in the reciprocal estimate instead of replacing it by $D$. Symmetry of the oriented edge and $\E(1/g)\le1/\mu$ give
+\[
+ -\E(\delta+Q)=2D-2D^2\E(1/g)
+       \ge 2D-2D^2/\mu=\frac b{1+b/t}.
+\]
+Also $2\mu\le\E(g+h)\le t+1$, so $0\le b\le1$. Multiplying by $1+b/t$ and using $r-n/4=nb/(4t)$ proves the claim.\qedend
+
+\step{Transition between the examples.}
+For the Kneser examples of [1] the number of matchings is asymptotic to $\log_2 n$ and their size exceeds $n/4$ by order $n/\log n$. The cube has twice the leading coefficient in $t$, with no surplus. The next two sections show how to retain a positive constant times $n/\log n$ in surplus for every fixed leading coefficient less than two and at least one.
+\page{9. A matching for every colour}
+Choose $D\ge2$ and $0\le k\le\lfloor D/2\rfloor$. Pair the $2D$ colours, writing $\bar i$ for the mate of $i$. For a set $P$ of colours write $j(P)$ for the number of pairs fully contained in $P$. Use the vertex set
+\[
+ \mathcal V=\{P\subseteq[2D]:\ |P|\in\{D,D+1\},\ j(P)\le k\}.
+\]
+At each vertex $P$ we want one incident edge for each $i\in P$. Try complementing $P$ and putting back $i$. If this exceeds the allowed number of full pairs, also remove $\bar i$. In formulas, with $R=P^c\cup\{i\}$, set
+\[
+    T_i(P)=\begin{cases}R & R\in\mathcal V,\\
+                    R\setminus\{\bar i\} & R\notin\mathcal V.
+          \end{cases}                                                   \tag{10}
+\]
+
+\step{Why this is a pairing.}
+Write $j=j(P)$. A set of size $D+1$ has $j-1$ empty pairs, so $R$ has size $D$ and at most $j$ full pairs. A set of size $D$ has $j$ empty pairs. In this case $R$ has size $D+1$ and has $j+1$ full pairs if $\bar i\notin P$, and $j$ otherwise.
+
+Thus the correction occurs exactly when $|P|=D$, $j=k$ and $i$ is alone in its pair. In this case the corrected set again has size $D$, has $k$ full pairs and contains $i$ alone in its pair. The same rule applies on the return move. Outside that pair the move complements every bit, so its square is the identity. In the ordinary case $R^c\cup\{i\}=P$ is allowed and the return move is ordinary as well.
+
+\step{Why each colour is induced.}
+In every case $P\cap T_i(P)=\{i\}$. Hence there are no loops or edges with two colours. Each map $T_i$ pairs up all vertices containing $i$. Any edge within this vertex set has both ends containing $i$, so its unique common colour must be $i$. This proves inducedness.
+
+Permuting the pairs and swapping within them acts transitively on colours and preserves (10). All $2D$ matchings have the same size.
+
+\step{Example.}
+For $D=4$, $k=1$ the graph has 96 vertices and eight matchings of size 26. The correction in (10) supplies 48 of the 208 edges. Omitting the correction would lose the surplus.
+
+For instance, pair the colours as $12,34,56,78$. For $P=\{1,2,3,5\}$ and $i=3$, the ordinary candidate $\{3,4,6,7,8\}$ has two full pairs. Removing $4$ gives $\{3,6,7,8\}$. Applying the corrected move at $3$ again returns to $P$.
+\page{10. Counting vertices and prescribing the order}
+Let $L_j,H_j$ count sets with $j$ full pairs on the levels $D,D+1$ respectively, and $W_j=L_j+H_j$. Choosing the full and empty pairs and one colour from each remaining pair gives
+\[
+ L_j=2^{D-2j}\binom{D}{2j}\binom{2j}{j},\qquad
+ H_j=2^{D-2j+1}\binom{D}{2j-1}\binom{2j-1}{j}\quad(j\ge1),
+\]
+with $H_0=0$. Thus
+\[
+ W_j=2^{D-2j}\binom{D+1}{2j}\binom{2j}{j},\quad
+ \frac{H_j}{W_j}=\frac{2j}{D+1}.
+\]
+With $v=\sum_{j=0}^k W_j$ and $H=\sum_{j=0}^k H_j$, the total degree is $Dv+H$. Each matching therefore has exactly
+\[
+                    r_0=v/4+H/(4D)                                   \tag{11}
+\]
+edges. The upper level accounts for the entire surplus.
+
+\step{Proof of Theorem 3.}
+For the requested $n,t$, take $D=\lceil t/2\rceil$ and $k=\lfloor (\theta-D^{-1/3})D/2\rfloor$. This is admissible for sufficiently large $n$. Uniformly for $0\le j\le k$, the binomial estimates from Stirling's formula give
+\[
+             \log_2 W_j=D\big(1+h_2(2j/D)\big)+O(\log D).
+\]
+Here $h_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$, with $0\log 0=0$. Since $h_2$ increases up to $1/2$ and $h_2''\le-4/\ln 2$, we have
+\[
+ \log_2 v\le 2D/c-2D^{1/3}/\ln 2+O(\log D).
+\]
+This estimate includes $\theta=1/2$, where the linear term in the entropy expansion vanishes and the quadratic loss suffices. As $2D/c=\log_2 n+O(1)$, we get $v=o(n/D)$. For every fixed $0<\eps<\theta$, the total weight at $2j/D\le\theta-\eps$ is exponentially small relative to $W_k$, by strict increase. Hence $H/v=\theta+o(1)$.
+
+Take $\lfloor n/v\rfloor$ disjoint copies with common colour names and add fewer than $v$ isolates. If $t$ is odd discard one colour entirely. All retained classes remain induced and equally large. Formula (11) gives
+\[
+ r=\frac n4+\frac{(\theta+o(1))n}{4D}+O(v),
+\]
+which proves the stated coefficient.\qedend
+\page{11. An entropy bound for a fixed number of steps}
+In Sections 11--13 we drop the hypothesis $r\ge n/4$ and put $D=t/2$, allowing half-integers. Let $m=rt>0$, $\mu=2m/n$. Choose a uniform oriented edge $(U,V)$, and write
+\[
+ g=\deg U,\quad h=\deg V,\quad d=t-h,\quad s=d-g+1.
+\]
+The incident colour sets of adjacent vertices intersect precisely in the edge colour, by inducedness. In particular $s\ge0$.
+
+\step{Fixed-length lemma.}
+Choose a set of possible tails $U$ of probability $p>0$, all of degree at least $k+1$. Use $\E'$ and entropies under this conditioning. With natural logarithms and $(z)_i=z(z-1)\cdots(z-i+1)$, $(z)_0=1$, put
+\[
+ u_i=\ln(\mu p)-\E'\ln\frac{(d)_i}{(g-1)_{i-1}}.
+\]
+Then
+\[
+ \ln n\ \ge\ \E'\ln(g-k)+\sum_{i=1}^k\ln(1+e^{u_i}).               \tag{12}
+\]
+
+\step{Proof.}
+Choose $U$ with its conditional law, then uniformly permute its neighbours $Y_1,\ldots,Y_g$, taking $V=Y_g$. Write $X_i$ for the colour of $UY_i$ and $a_i=H(X_1,\ldots,X_i\mid V)$, with $a_0=0$. These colours are distinct and absent at $V$ for $i\le k$, so $a_i\le\E'\ln(d)_i$.
+
+For $P=X_{<i}$, the laws of $(P,Y_i)$ and $(P,V)$ agree by exchange of positions at fixed $U$. The pair $(Y_i,X_i)$ specifies a uniform oriented edge among $2mp$ choices. Since $H(Y_i)\le\ln n$, we have $H(X_i\mid Y_i)\ge\ln(2mp)-\ln n=\ln(\mu p)$. Given this pair, $P$ is uniform over ordered samples from the other $g-1$ colours. Thus
+\[
+ H(X_i\mid P,Y_i)\ge\ln(\mu p)+\E'\ln(g-1)_{i-1}-a_{i-1}.
+\]
+
+Use an independent bit to choose $Z=Y_i$ with probability $q$ and $Z=V$ otherwise. The bit is independent of $(Z,P)$ and recovered from $(Z,X_i)$ by colour membership. Hence
+\[
+ H(X_i\mid P)\ge H(X_i\mid P,Z)
+  =(\ln 2)h_2(q)+qH(X_i\mid P,Y_i)+(1-q)(a_i-a_{i-1}).
+\]
+Subtract $H(X_i\mid P,V)=a_i-a_{i-1}$ and apply the bounds on $H(X_i\mid P,Y_i)$ and $a_i$ to get
+\[
+ I(V;X_i\mid P)\ge (\ln2)h_2(q)+qu_i.
+\]
+The maximum over $q$ is $\ln(1+e^{u_i})$, attained at $q=e^{u_i}/(1+e^{u_i})$. We may optimise separately at each step because the auxiliary bit does not change the law of the list. Sum and use $H(V\mid X_1,\ldots,X_k)\ge \E'\ln(g-k)$, since also conditioning on $U$ makes $V$ uniform on the remaining neighbours.\qedend
+\page{12. A bound on both sides of the threshold}
+Define the scaled surplus $b$ and a strictly increasing function $\Phi$ by
+\[
+ b=t(4r/n-1)=2(\mu-D),\qquad
+ \Phi(z)=\int_0^1\ln(1+x^{-z})\,dx.
+\]
+In particular $\Phi(0)=\ln2$ and $\Phi(1)=2\ln2$.
+
+\step{Theorem 4, quantitative form.}
+We always have $b\le1$. Along any sequence with $t\to\infty$ and $4r/n\to1$,
+\[
+             \boxed{\quad \ln(n/t)\ge (1-o(1))D\,\Phi(b).\quad}       \tag{13}
+\]
+
+\step{Degree control.}
+Without conditioning, $\E g=\E h\ge\mu$ by the second moment of degrees. Thus $0\le\E s\le1-b$. Since $\E(1/g)\le1/\mu$, including when there are isolates,
+\[
+ \E\frac{(g-D)^2}{g}\le D+\tfrac12-2D+\frac{D^2}{\mu},
+ \qquad \E(g-D)^2=O\big(D(1+|b|)\big).
+\]
+The second estimate uses $g\le2D$ and $\mu\sim D$. For the lemma retain the tails with $g\ge a$, where $a$ is specified below. We have $\E's\le(1-b)/p$. For $i<a$ the logarithm in $u_i$ expands exactly as
+\[
+ \ln(g-i)+\sum_{j=0}^{i-1}\ln\left(1+\frac{s}{g-1-j}\right).
+\]
+Jensen's inequality, $\E'g\le(D+1/2)/p$ and $\ln(1+y)\le y$ give
+\[
+ u_i\ge \ln\frac{\mu p}{(D+1/2)/p-i}
+        -\frac{1-b}{p}\sum_{j=0}^{i-1}\frac{1}{a-1-j}.             \tag{14}
+\]
+
+\step{Bounded surplus.}
+Suppose $b\to B$ finite. Take $a=D-D^{2/3}$, so $p\to1$ by the degree estimate. Fix $0<\tau<1$ and take $k=\lfloor(1-\tau)D\rfloor$. Uniformly for $i\le k$ the sum in (14) is $-\ln(1-i/D)+o(1)$ by integral comparison, and the first term is the same up to $o(1)$. Hence
+\[
+                  u_i\ge -B\ln(1-i/D)-o(1).
+\]
+\page{13. Completing the converse}
+Since $g-k\ge\tau D/2$ on the retained tails for large $D$, (12) and Riemann summation give
+\[
+ \liminf\frac{\ln(n/t)}{D}
+       \ge \int_0^{1-\tau}\ln(1+(1-y)^{-B})\,dy.
+\]
+Let $\tau$ decrease to zero. The right side tends to $\Phi(B)$. Continuity in $B\le1$ follows by domination by $\ln(1+1/x)$ on $(0,1)$. This proves (13) in this case.
+
+\step{Growing deficit.}
+Suppose $b\to-\infty$. Set $\eta=1-4r/n=-b/t\to0$ and take $a=D(1-\eta^{1/4})$. The degree estimate gives $1-p=O(\sqrt\eta)$. Fix $L>0$ and set $k=\lfloor L/(2\eta)\rfloor=o(D)$. For $i\le k$ the first term in (14) is $o(1)$ and the sum is $(1+o(1))i/D$, uniformly. Thus $u_i\ge-2\eta i-o(1)$. As $g-k\ge D/2$ eventually, (12) yields
+\[
+ \liminf\eta\ln(n/t)\ \ge\ \tfrac12\int_0^L\ln(1+e^{-y})\,dy.
+\]
+Letting $L$ tend to infinity gives $\pi^2/24$, since the integral over $[0,\infty)$ is $\sum_{j\ge1}(-1)^{j-1}/j^2=\pi^2/12$ by termwise integration. Also, for $z>0$, substituting $x=e^{-y/z}$ gives
+\[
+ z\Phi(-z)=\int_0^\infty e^{-y/z}\ln(1+e^{-y})\,dy\longrightarrow\pi^2/12.
+\]
+Since $D/|b|=1/(2\eta)$, this proves (13) here as well. As $b\le1$, every subsequence has a further subsequence of one of the two types, proving (13) in general.\qedend
+
+\step{Consequences.}
+At $t\sim c\log_2 n$, a positive limit $B$ of $b$ along any subsequence requires $\Phi(B)\le 2\ln2/c$. Thus $c=2$ excludes all positive limits, proving the first part of Theorem 4 since $b\le1$. At $c=1$ Theorem 3 attains $b\to1$, the largest possible limit.
+
+Under the lower bound on $r$ in Theorem 4, any sequence with $t/\ln n\to\infty$ has $4r/n\to1$. A finite subsequential limit of $b$ contradicts (13). Otherwise $b\to-\infty$, and $\eta\ln(n/t)\le A<\pi^2/24$ is impossible. This proves the second part.
+\page{14. The ordered case}
+Let $M_1,\ldots,M_t$ be pairwise edge-disjoint matchings of size $r$ such that $M_i$ is induced in $M_i\cup\cdots\cup M_t$. Reversing the order gives the prefix convention of [2]. Write $A_i$ for the endpoints of $M_i$, and put $q=2r/n$.
+
+\step{Counting good edges.}
+As in [2, Theorem 3], for $i<j$ an edge of $M_j$ cannot have both ends in $A_i$. It would be an extra edge in the graph induced by $A_i$. Hence $e_{ij}=r-|A_i\cap A_j|$ counts the edges of $M_j$ with neither end in $A_i$. Say that an edge of $M_j$ is good if it has one end in each $A_i$ for $i<j$, where the end may vary with $i$. For $d_v=|\{i:v\in A_i\}|$,
+\[
+ \sum_{i<j}e_{ij}=r\binom t2-\sum_v\binom{d_v}2
+ \le\frac{nqt}{4}\big(1+t(1-2q)\big),
+\]
+by $\sum_v d_v=nqt$ and the second moment bound. The sum counts every bad edge at least once.
+
+\step{Counting splits.}
+Label each vertex by its first $j$ membership bits in the sets $A_i$. Identify a word with its bitwise complement and call the resulting class $O_j$. For a uniform vertex measure $H(O_j)$ in bits. For $j\ge2$ each old class splits into at most two new ones. A good edge of $M_j$ has complementary old words, and appending a one to both puts them in different new classes.
+
+If an old class splits into parts of sizes $a,b$, it contains at most $\min(a,b)$ good matching edges. Its contribution to $H(O_j)-H(O_{j-1})$ is
+\[
+ \frac{a+b}{n}h_2\left(\frac{a}{a+b}\right)\ge\frac{2\min(a,b)}{n}
+\]
+by concavity. As $H(O_1)=0$, summing and omitting the first $r$ edges gives
+\[
+ \log_2 n\ge\frac2n\left(rt-r-\sum_{i<j}e_{ij}\right)
+ \ge\frac{qt}{2}\big(1-t(1-2q)\big)-q.                           \tag{15}
+\]
+For $q=1/2$ we obtain $t\le4\log_2 n+2$. The same follows for $r\ge n/4$ by monotonicity of the last expression in $q\ge1/2$ when $t\ge1$.\qedend
+
+The ordinary cube examples in [1] are ordered examples too. Thus the logarithmic order is sharp along this family.
+
+\step{A one-sided neighbourhood.}
+Every subsequence of matchings is still ordered. If $\eta=1-2q\to0^+$ and $t\eta\to\infty$, apply (15) to $\lfloor1/(2\eta)\rfloor$ matchings. This gives $\liminf\eta\log_2 n\ge1/16$.
+\page{15. What remains open}
+\step{How much surplus can one keep?}
+With $t\sim c\log_2 n$, use $b=t(4r/n-1)$ as the unit of comparison. The construction yields $b\to2\theta$ where $h_2(\theta)=2/c-1$. The upper bound on any nonnegative limiting value $B$ is
+\[
+                         \Phi(B)\le 2\ln2/c.
+\]
+At $c=1$ and $c=2$ the bounds coincide, using the cube at $c=2$. For the interior, the following estimates illustrate the remaining gap. Both rows are rounded to three decimal places and are not used in any proof.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lrrrrr}
+\hline
+$\boldsymbol{c}$ & 1.10 & 1.25 & 1.50 & 1.75 & 1.90\\\hline
+\textcolor{sea}{Achieved $b$ in the limit} & .509 & .292 & .123 & .041 & .012\\
+\textcolor{navy}{Upper bound on limiting $b$} & .844 & .649 & .391 & .182 & .070\\\hline
+\end{tabular}
+\end{center}
+
+\step{How far below a quarter?}
+If $r\ge(n/4)(1-o(1/\ln n))$, Theorem 4 gives $t=O(\ln n)$. On any subsequence with $t\to\infty$, this implies $b\ge-o(1)$, so (13) gives $t\le(2+o(1))\log_2 n$. In the wider range $\eta=1-4r/n\to0$ with $t\eta\to\infty$, the proof gives
+\[
+               t\le n\exp\left(-\frac{\pi^2/24-o(1)}{\eta}\right).
+\]
+There is no claim that $\pi^2/24$ is sharp. For a fixed smaller fraction such as $r=0.24n$ this asymptotic argument does not apply.
+
+\step{Why separate the ordered argument?}
+Only Section 14 permits earlier edges between endpoints of later matchings. The lemma in Section 11 uses inducedness in the full graph. The ordered result concerns the threshold and does not imply a new running time for general dynamic matching algorithms.
+
+\sect{References}
+{\small
+[1] J. Fox, H. Huang and B. Sudakov. \href{https://people.math.ethz.ch/~sudakovb/linear-induced-matchings.pdf}{\emph{On graphs decomposable into induced matchings of linear sizes}}. Bull. London Math. Soc. 49 (2017), 45--57. \href{https://doi.org/10.1112/blms.12005}{doi:10.1112/blms.12005}. See the published version, pp. 55--56, Section 5, especially the second item.
+
+[2] S. Behnezhad and A. Ghafari. \href{https://arxiv.org/abs/2404.06069}{\emph{Fully Dynamic Matching and Ordered Ruzsa--Szemer\'edi \mbox{Graphs}}}. arXiv:2404.06069, 2024. The order can be reversed throughout. See Theorem 3 for the overlap argument above a quarter.
+
+[3] N. Alon, A. Moitra and B. Sudakov. \href{https://doi.org/10.4171/JEMS/398}{\emph{Nearly complete graphs decomposable into large induced matchings and their applications}}. J. Eur. Math. Soc. 15 (2013), 1575--1596. See Section 3.2 for entropy methods in a different range.
+}
+\end{document}

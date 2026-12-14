@@ -2,6 +2,14 @@
 
 **AI-generated research draft for independent review · v0.1 · 12 December 2026**
 
+**What is the sharp induced matching bound at the Ruzsa–Szemerédi quarter threshold?**
+
+Theorems 1 and 2 address the Fox–Huang–Sudakov question for general graphs. If induced matchings partition the edges and have mean size at least n/4, the proposed maximum is bounded by 2 log₂ n + 2, with all equality cases classified. The upper bound allows unequal sizes and does not require regularity. Fox, Huang and Sudakov supplied the extremal examples.
+
+**Full proof text** · [Quarter-unified.tex](Quarter-unified.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/induced-matchings-quarter/main/Quarter-unified.tex))
+
+[Versioned release](https://github.com/breadslightlystale/induced-matchings-quarter/releases/tag/v0.1) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Paper](Quarter-unified.pdf) · [One-page summary](Quarter-summary.pdf) · [Evidence](Quarter-supplement.zip) · [LaTeX and BibTeX](Quarter-source.zip)
 
 [Release notes](RELEASE-v0.1.md) · [Reference checks](CITATIONS.md) · [Questions and corrections](#questions-and-corrections)
@@ -63,3 +71,5 @@ This is an independent project. OpenAI is not the publisher. Model names imply n
 ## Reuse
 
 The project dedicates its original paper, summary, documentation, source files, code and verification data to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. You may copy, modify and redistribute this material, including commercially, without asking permission or providing attribution. Third-party works, dependencies and embedded fonts retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.
